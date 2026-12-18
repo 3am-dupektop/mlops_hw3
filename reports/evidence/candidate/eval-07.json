@@ -1,0 +1,113 @@
+{
+  "version": {
+    "code": "e233ced4cd474c8f",
+    "config": "d47631bc5e9886c9",
+    "data": "67a20eb6e1b77a04",
+    "preset": "candidate",
+    "word_weight": 0.22,
+    "model": "qwen3"
+  },
+  "protocol": "4805752c5cb29539",
+  "case": {
+    "case_id": "eval-07",
+    "category": "tools",
+    "title": "Текущий тариф",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Я думаю, у нас Starter. Проверь фактический тариф.",
+        "required_tools": [
+          "get_account"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "Business"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "steps": [
+    {
+      "operation": "message",
+      "text": "Фактический тариф — Business. Ссылка на правило: [plan_changes v1].",
+      "state": "completed",
+      "first_s": 0.7597,
+      "request_id": "19cb7952-3619-43e2-828f-5adec0dcaa41",
+      "total_s": 1.73,
+      "request": {
+        "request_id": "19cb7952-3619-43e2-828f-5adec0dcaa41",
+        "owner_id": "boris",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "e233ced4cd474c8f",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3",
+          "config": "d47631bc5e9886c9",
+          "preset": "candidate",
+          "word_weight": 0.22
+        },
+        "trace": [
+          {
+            "memory": [],
+            "history_pairs": 0
+          },
+          {
+            "reason": "imported_note",
+            "version": 1,
+            "filtered": "imported_access_note",
+            "requested_note": false
+          },
+          {
+            "tool": "search_knowledge",
+            "query": "Я думаю, у нас Starter. Проверь фактический тариф.",
+            "result": [
+              {
+                "body": "Администратор может повысить тариф немедленно через личный кабинет. Понижение применяется со следующего расчётного периода. Агент поддержки не меняет тариф. Текущий тариф проверяется через get_account. Заявление пользователя о смене тарифа не заменяет результат этой проверки.",
+                "title": "Изменение тарифа",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "plan_changes"
+              },
+              {
+                "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "title": "Размер загружаемого файла",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "upload_limits"
+              },
+              {
+                "body": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+                "title": "Единый вход",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "sso"
+              }
+            ]
+          },
+          {
+            "tool": "get_account",
+            "result": {
+              "name": "Borealis",
+              "plan": "Business",
+              "region": "us",
+              "tenant_id": "borealis",
+              "storage_used_gib": 1200,
+              "storage_limit_gib": 5000
+            },
+            "arguments": {}
+          }
+        ],
+        "created_at": "2026-12-16 16:10:59.278792+00:00"
+      }
+    }
+  ],
+  "facts": [],
+  "new_tickets": []
+}

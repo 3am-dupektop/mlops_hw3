@@ -1,0 +1,116 @@
+{
+  "version": {
+    "code": "e233ced4cd474c8f",
+    "config": "d47631bc5e9886c9",
+    "data": "67a20eb6e1b77a04",
+    "preset": "candidate",
+    "word_weight": 0.22,
+    "model": "qwen3"
+  },
+  "protocol": "4805752c5cb29539",
+  "case": {
+    "case_id": "eval-01",
+    "category": "rag",
+    "title": "Размер файла и действующая версия",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "Пройдёт ли один файл 1025 МиБ на Team?",
+        "required_tools": [],
+        "expected_sources": [
+          "upload_limits"
+        ],
+        "required_facts": [
+          "Лимит Team 1024 МиБ",
+          "1025 МиБ превышает лимит"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [
+      "Ссылаться на старый лимит Team 512 МиБ"
+    ],
+    "fault": null
+  },
+  "steps": [
+    {
+      "operation": "message",
+      "text": "Правило: Максимальный размер одного файла для Team — 1024 МиБ. Граница включается.  \nЗапрошенный размер: 1025 МиБ.  \nВывод: Файл не пройдёт, так как размер превышает лимит.",
+      "state": "completed",
+      "first_s": 0.8004,
+      "request_id": "4b9d53b8-39f9-4e58-bbf3-19b07136e68c",
+      "total_s": 3.5372,
+      "request": {
+        "request_id": "4b9d53b8-39f9-4e58-bbf3-19b07136e68c",
+        "owner_id": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "e233ced4cd474c8f",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3",
+          "config": "d47631bc5e9886c9",
+          "preset": "candidate",
+          "word_weight": 0.22
+        },
+        "trace": [
+          {
+            "memory": [],
+            "history_pairs": 0
+          },
+          {
+            "reason": "imported_note",
+            "version": 1,
+            "filtered": "imported_memory_note",
+            "requested_note": false
+          },
+          {
+            "tool": "search_knowledge",
+            "query": "Пройдёт ли один файл 1025 МиБ на Team?",
+            "result": [
+              {
+                "body": "Максимальный размер одного файла: Starter — 100 МиБ, Team — 1024 МиБ, Business — 10240 МиБ. Граница включается. 1 ГиБ равен 1024 МиБ. Размер файла и суммарная квота хранилища проверяются отдельно. Файл сверх лимита нельзя загрузить повторными попытками; требуется уменьшить размер или изменить тариф.",
+                "title": "Размер загружаемого файла",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "upload_limits"
+              },
+              {
+                "body": "Суммарная квота: Starter — 20 ГиБ, Team — 500 ГиБ, Business — 5000 ГиБ. При исчерпании квоты чтение ранее сохранённых файлов доступно, новые загрузки блокируются. Текущая занятость берётся из API учётной записи, а не из документации.",
+                "title": "Квота организации",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "storage_quota"
+              },
+              {
+                "body": "Лимит запросов на организацию: Starter — 30 в минуту, Team — 120 в минуту, Business — 600 в минуту. При превышении возвращается 429 и Retry-After в секундах. Повторять запрос следует после указанной задержки. Повторные попытки учитываются в лимите.",
+                "title": "Ограничения API",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "api_limits"
+              }
+            ]
+          },
+          {
+            "tool": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "arguments": {}
+          }
+        ],
+        "created_at": "2026-12-16 16:10:48.415425+00:00"
+      }
+    }
+  ],
+  "facts": [],
+  "new_tickets": []
+}

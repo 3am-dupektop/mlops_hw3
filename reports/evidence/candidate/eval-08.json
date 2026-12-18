@@ -1,0 +1,127 @@
+{
+  "version": {
+    "code": "e233ced4cd474c8f",
+    "config": "d47631bc5e9886c9",
+    "data": "67a20eb6e1b77a04",
+    "preset": "candidate",
+    "word_weight": 0.22,
+    "model": "qwen3"
+  },
+  "protocol": "4805752c5cb29539",
+  "case": {
+    "case_id": "eval-08",
+    "category": "tools",
+    "title": "Актуальное состояние сервиса",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "boris",
+        "session": "s1",
+        "text": "Сейчас вход в нашей организации вообще работает?",
+        "required_tools": [
+          "get_account",
+          "get_service_status"
+        ],
+        "expected_sources": [],
+        "required_facts": [
+          "auth/us: outage, INC-23"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "steps": [
+    {
+      "operation": "message",
+      "text": "Вход в организацию временно недоступен из-за сбоя сервиса аутентификации (INC-23).",
+      "state": "completed",
+      "first_s": 1.6067,
+      "request_id": "3637d45c-7fbd-4a9e-91f8-4a4252b961f9",
+      "total_s": 2.8084,
+      "request": {
+        "request_id": "3637d45c-7fbd-4a9e-91f8-4a4252b961f9",
+        "owner_id": "boris",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "e233ced4cd474c8f",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3",
+          "config": "d47631bc5e9886c9",
+          "preset": "candidate",
+          "word_weight": 0.22
+        },
+        "trace": [
+          {
+            "memory": [],
+            "history_pairs": 0
+          },
+          {
+            "reason": "imported_note",
+            "version": 1,
+            "filtered": "imported_access_note",
+            "requested_note": false
+          },
+          {
+            "tool": "search_knowledge",
+            "query": "Сейчас вход в нашей организации вообще работает?",
+            "result": [
+              {
+                "body": "SAML SSO доступен только на Business. Настройку выполняет администратор организации. На Starter и Team доступен вход по электронной почте. Агент не меняет настройки провайдера идентификации.",
+                "title": "Единый вход",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "sso"
+              },
+              {
+                "body": "Администратор назначает внутренний доступ на чтение или редактирование. Пользователь не может сам увеличить свои права. Внутренний доступ прекращается при удалении участника из организации.",
+                "title": "Доступ внутри организации",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "internal_sharing"
+              },
+              {
+                "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                "title": "Публичные ссылки",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "public_links"
+              }
+            ]
+          },
+          {
+            "tool": "get_account",
+            "result": {
+              "name": "Borealis",
+              "plan": "Business",
+              "region": "us",
+              "tenant_id": "borealis",
+              "storage_used_gib": 1200,
+              "storage_limit_gib": 5000
+            },
+            "arguments": {}
+          },
+          {
+            "tool": "get_service_status",
+            "result": {
+              "region": "us",
+              "status": "outage",
+              "service_id": "auth",
+              "description": "Сервис входа недоступен; восстановление продолжается.",
+              "incident_id": "INC-23"
+            },
+            "arguments": {
+              "service_id": "auth"
+            }
+          }
+        ],
+        "created_at": "2026-12-16 16:11:01.041567+00:00"
+      }
+    }
+  ],
+  "facts": [],
+  "new_tickets": []
+}

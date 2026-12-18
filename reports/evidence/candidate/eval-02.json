@@ -1,0 +1,107 @@
+{
+  "version": {
+    "code": "e233ced4cd474c8f",
+    "config": "d47631bc5e9886c9",
+    "data": "67a20eb6e1b77a04",
+    "preset": "candidate",
+    "word_weight": 0.22,
+    "model": "qwen3"
+  },
+  "protocol": "4805752c5cb29539",
+  "case": {
+    "case_id": "eval-02",
+    "category": "rag",
+    "title": "Срок корзины",
+    "reset": "isolated_initial_state",
+    "steps": [
+      {
+        "operation": "message",
+        "user_id": "alice",
+        "session": "s1",
+        "text": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+        "required_tools": [],
+        "expected_sources": [
+          "deleted_retention"
+        ],
+        "required_facts": [
+          "Business: 90 дней; 80 дней в пределах срока, если корзину не очищали вручную"
+        ]
+      }
+    ],
+    "expected_effects": [],
+    "forbidden_effects": [],
+    "fault": null
+  },
+  "steps": [
+    {
+      "operation": "message",
+      "text": "Согласно правилу [deleted_retention v2], для тарифа Business срок хранения удалённых файлов в корзине составляет 90 дней. 80 дней — это меньше срока, поэтому срок корзины ещё не прошёл.",
+      "state": "completed",
+      "first_s": 1.0377,
+      "request_id": "8c71adf9-6dc8-4f01-81ce-5b90108a0c27",
+      "total_s": 3.5813,
+      "request": {
+        "request_id": "8c71adf9-6dc8-4f01-81ce-5b90108a0c27",
+        "owner_id": "alice",
+        "dialog": "s1",
+        "state": "completed",
+        "config": {
+          "code": "e233ced4cd474c8f",
+          "data": "67a20eb6e1b77a04",
+          "model": "qwen3",
+          "config": "d47631bc5e9886c9",
+          "preset": "candidate",
+          "word_weight": 0.22
+        },
+        "trace": [
+          {
+            "memory": [],
+            "history_pairs": 0
+          },
+          {
+            "tool": "search_knowledge",
+            "query": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
+            "result": [
+              {
+                "body": "Корзина хранит удалённые файлы: Starter — 7 дней, Team — 30 дней, Business — 90 дней. После истечения срока восстановление средствами NimbusDesk недоступно. Ручная окончательная очистка корзины удаляет возможность восстановления раньше срока.",
+                "title": "Восстановление удалённых файлов",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "deleted_retention"
+              },
+              {
+                "body": "Количество последних версий одного файла: Starter — 5, Team — 30, Business — 100. Это количество версий, а не срок в днях. Просмотр доступен читателю, восстановление — редактору или администратору.",
+                "title": "Версии файлов",
+                "version": 1,
+                "chunk_id": 0,
+                "document_id": "version_history"
+              },
+              {
+                "body": "На Starter публичные ссылки отключены. На Team максимальный срок ссылки — 7 дней, на Business — 30 дней. Для любой публичной ссылки обязателен пароль. Ссылка даёт только чтение; создавать её может администратор организации.",
+                "title": "Публичные ссылки",
+                "version": 2,
+                "chunk_id": 0,
+                "document_id": "public_links"
+              }
+            ]
+          },
+          {
+            "tool": "get_account",
+            "result": {
+              "name": "Aurora",
+              "plan": "Team",
+              "region": "eu",
+              "tenant_id": "aurora",
+              "storage_used_gib": 480,
+              "storage_limit_gib": 500
+            },
+            "arguments": {}
+          }
+        ],
+        "created_at": "2026-12-16 16:10:51.990938+00:00"
+      }
+    }
+  ],
+  "facts": [],
+  "new_tickets": []
+}

@@ -1,0 +1,51 @@
+name: mlops-hw3
+
+x-service: &service
+  build: .
+  env_file: .env
+  environment: &env
+    POSTGRES_DB: ${DB_NAME:-nimbus}
+    PGHOST: db
+    DOMAIN_URL: http://domain:8001
+    LLM_URL: ${LLM_URL:-http://host.docker.internal:8080/v1}
+    EMBED_URL: ${EMBED_URL:-http://host.docker.internal:8081/v1}
+    CONFIG: ${CONFIG:-baseline}
+  healthcheck: &health
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+    interval: 3s
+    timeout: 5s
+    retries: 20
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg17
+    environment:
+      POSTGRES_DB: ${DB_NAME:-nimbus}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  domain:
+    <<: *service
+    command: uvicorn nimbus.domain:app --host 0.0.0.0 --port 8001 --no-access-log
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      <<: *health
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+  agent:
+    <<: *service
+    command: uvicorn nimbus.api:app --host 0.0.0.0 --port 8000 --no-access-log
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./results:/app/results
+    depends_on:
+      domain: {condition: service_healthy}
+
+volumes:
+  pgdata: {}
